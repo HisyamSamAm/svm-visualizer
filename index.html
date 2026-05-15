@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Vector Machine (SVM) Visualization</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+    
+    <div id="canvas-container"></div>
+
+    <div class="ui-container">
+        <header>
+            <h1>Support Vector Machine <span class="badge">AI Algorithm</span></h1>
+            <p>Visualisasi algoritma SVM mencari hyperplane optimal dengan margin maksimum untuk memisahkan dua kelas data.</p>
+        </header>
+        
+        <div class="controls panel">
+            <div class="status-box">
+                <span class="label">Status:</span>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="status-loader" class="loader" style="display: none;"></span>
+                    <span id="current-phase" class="value glow-text">Plotting Data</span>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="label">Blue Points:</span>
+                    <span id="stat-blue" class="value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Orange Points:</span>
+                    <span id="stat-orange" class="value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Support Vectors:</span>
+                    <span id="stat-sv" class="value">0</span>
+                </div>
+            </div>
+
+            <div class="interactive-controls">
+                <div class="tool-select">
+                    <p>Klik kanvas untuk tambah data:</p>
+                    <div class="radio-group">
+                        <input type="radio" id="tool-blue" name="tool" value="1" checked>
+                        <label for="tool-blue" class="btn-blue">Class 1 (Blue)</label>
+                        
+                        <input type="radio" id="tool-orange" name="tool" value="-1">
+                        <label for="tool-orange" class="btn-orange">Class -1 (Orange)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="actions-wrapper" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem;">
+                <button id="btn-train" class="btn-action btn-train" style="display: none;">Analyze & Train</button>
+                <div class="actions" style="display: flex; gap: 10px; margin-top: 0;">
+                    <button id="btn-replay" class="btn-action">Auto-Play Demo</button>
+                    <button id="btn-clear" class="btn-action btn-danger">Clear All</button>
+                </div>
+            </div>
+            
+            <div class="narrative" id="narrative-text">
+                Menyiapkan kanvas dan mengumpulkan data...
+            </div>
+        </div>
+        
+        <div class="author">
+            Dibuat menggunakan p5.js & GSAP
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="svm.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+:root {
+    --bg-color: #0b0d17;
+    --panel-bg: rgba(15, 20, 35, 0.7);
+    --panel-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f0f4f8;
+    --text-muted: #8ba0b2;
+    --color-blue: #00d2ff;
+    --color-blue-glow: rgba(0, 210, 255, 0.6);
+    --color-orange: #ff3b00;
+    --color-orange-glow: rgba(255, 59, 0, 0.6);
+    --color-hyperplane: #ffffff;
+    --color-margin: rgba(255, 255, 255, 0.3);
+    --color-sv: #00ff88;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass through to canvas by default */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+}
+
+header {
+    max-width: 500px;
+    pointer-events: auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    font-size: 0.8rem;
+    background: linear-gradient(90deg, #ff00cc, #3333ff);
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    pointer-events: auto; /* Re-enable clicks for the panel */
+    width: 350px;
+    align-self: flex-end;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.status-box {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.glow-text {
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.loader {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(0, 210, 255, 0.1);
+    border-top-color: var(--color-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+}
+
+.stat-item .value {
+    font-weight: 700;
+}
+
+#stat-blue { color: var(--color-blue); text-shadow: 0 0 8px var(--color-blue-glow); }
+#stat-orange { color: var(--color-orange); text-shadow: 0 0 8px var(--color-orange-glow); }
+#stat-sv { color: var(--color-sv); text-shadow: 0 0 8px var(--color-sv); }
+
+.interactive-controls {
+    margin-bottom: 1.5rem;
+}
+
+.tool-select p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.radio-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group label {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.btn-blue {
+    background: rgba(0, 210, 255, 0.1);
+    color: var(--color-blue);
+    border-color: rgba(0, 210, 255, 0.3) !important;
+}
+
+.btn-orange {
+    background: rgba(255, 59, 0, 0.1);
+    color: var(--color-orange);
+    border-color: rgba(255, 59, 0, 0.3) !important;
+}
+
+input[type="radio"]:checked + .btn-blue {
+    background: rgba(0, 210, 255, 0.2);
+    border-color: var(--color-blue) !important;
+    box-shadow: 0 0 15px var(--color-blue-glow);
+}
+
+input[type="radio"]:checked + .btn-orange {
+    background: rgba(255, 59, 0, 0.2);
+    border-color: var(--color-orange) !important;
+    box-shadow: 0 0 15px var(--color-orange-glow);
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-action {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: #000;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: rgba(255, 59, 0, 0.2);
+    color: var(--color-orange);
+    border: 1px solid rgba(255, 59, 0, 0.3);
+}
+
+.btn-danger:hover {
+    background: rgba(255, 59, 0, 0.3);
+    color: #fff;
+}
+
+.btn-train {
+    background: #00ff88;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+    animation: pulseGlow 2s infinite alternate;
+}
+
+.btn-train:hover {
+    background: #00e67a;
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.7);
+    transform: translateY(-2px);
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.4); }
+    100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.8); }
+}
+
+.narrative {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    border-left: 3px solid var(--color-blue);
+    min-height: 80px;
+    transition: all 0.3s ease;
+}
+
+.author {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    align-self: flex-start;
+    pointer-events: auto;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .ui-container {
+        padding: 1rem;
+    }
+    header {
+        max-width: 100%;
+        margin-bottom: 1rem;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    .panel {
+        width: 100%;
+        align-self: center;
+    }
+}
